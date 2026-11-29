@@ -1,0 +1,55 @@
+#!/usr/bin/env bash
+# sigmaos-ai-skills — SigmaOS AI/ML skills registry.
+#
+# Lists and installs AI/ML skills packs into the agent skills directory.
+# Skills are SKILL.md directories under skills/ in this repo (or
+# $SIGMAOS_SKILLS_DIR).
+#
+# Usage:
+#   sigmaos-ai-skills list                List available skills
+#   sigmaos-ai-skills install <name>...   Install skills to ~/.config/devin/skills/
+#   sigmaos-ai-skills path <name>         Print installed skill path
+#   sigmaos-ai-skills remove <name>...    Remove installed skills
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SRC="${SIGMAOS_SKILLS_DIR:-$SCRIPT_DIR/skills}"
+DST="${SIGMAOS_AGENT_SKILLS_DIR:-$HOME/.config/devin/skills}"
+
+usage() { sed -n '2,14p' "$0"; }
+
+cmd="${1:-list}"
+case "$cmd" in -h|--help|help) usage; exit 0 ;; esac
+
+skill_names() {
+    [[ -d "$SRC" ]] || return 0
+    find "$SRC" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort
+}
+
+case "$cmd" in
+    list)
+        skill_names | sed 's/^/  /'
+        ;;
+    install)
+        shift
+        [[ $# -gt 0 ]] || { echo "[sigmaos-ai-skills] usage: sigmaos-ai-skills install <name>..." >&2; exit 2; }
+        mkdir -p "$DST"
+        for s in "$@"; do
+            [[ -d "$SRC/$s" ]] || { echo "[sigmaos-ai-skills] unknown skill: $s" >&2; continue; }
+            rm -rf "$DST/$s"
+            cp -r "$SRC/$s" "$DST/$s"
+            echo "  + $s"
+        done
+        ;;
+    path)
+        s="${2:-}"
+        [[ -d "$DST/$s" ]] && echo "$DST/$s" || { echo "[sigmaos-ai-skills] not installed: $s" >&2; exit 1; }
+        ;;
+    remove)
+        shift
+        for s in "$@"; do
+            rm -rf "$DST/$s" && echo "  - $s"
+        done
+        ;;
+    *) echo "[sigmaos-ai-skills] unknown command: $cmd" >&2; usage >&2; exit 2 ;;
+esac

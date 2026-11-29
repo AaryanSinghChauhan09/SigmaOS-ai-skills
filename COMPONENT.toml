@@ -1,0 +1,30 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-ai-skills"
+kind = "cli_tool"
+version = "1.0.0"
+format = "source"
+id = "sigmaos-ai-skills"
+license = "GPL-3.0-or-later"
+description = "AI/ML skills registry — install/list/remove SKILL.md packs."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["ai_skills_registry"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; subcommands verified"
+next_milestone = "integration with component lifecycle"
+
+[capabilities]
+contract_version = "1.0.0"
+principles = ["DRY", "KISS", "SOLID"]
