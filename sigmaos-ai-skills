@@ -26,6 +26,8 @@ skill_names() {
     find "$SRC" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort
 }
 
+valid_name() { [[ "$1" =~ ^[a-zA-Z0-9._-]+$ ]]; }
+
 case "$cmd" in
     list)
         skill_names | sed 's/^/  /'
@@ -35,6 +37,7 @@ case "$cmd" in
         [[ $# -gt 0 ]] || { echo "[sigmaos-ai-skills] usage: sigmaos-ai-skills install <name>..." >&2; exit 2; }
         mkdir -p "$DST"
         for s in "$@"; do
+            valid_name "$s" || { echo "[sigmaos-ai-skills] invalid skill name: $s" >&2; continue; }
             [[ -d "$SRC/$s" ]] || { echo "[sigmaos-ai-skills] unknown skill: $s" >&2; continue; }
             rm -rf "$DST/$s"
             cp -r "$SRC/$s" "$DST/$s"
@@ -43,11 +46,13 @@ case "$cmd" in
         ;;
     path)
         s="${2:-}"
+        valid_name "$s" || { echo "[sigmaos-ai-skills] invalid skill name: $s" >&2; exit 1; }
         [[ -d "$DST/$s" ]] && echo "$DST/$s" || { echo "[sigmaos-ai-skills] not installed: $s" >&2; exit 1; }
         ;;
     remove)
         shift
         for s in "$@"; do
+            valid_name "$s" || { echo "[sigmaos-ai-skills] invalid skill name: $s" >&2; continue; }
             rm -rf "$DST/$s" && echo "  - $s"
         done
         ;;
