@@ -10,8 +10,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Description:** AI/ML skills registry — install/list/remove SKILL.md packs.
 - **Implementation:** Shell tool(s): sigmaos-ai-skills
 - **Language:** shell · **Maturity:** Stable
-- **Tests:** no `tests/` dir · **CI workflows:** 1
-- **Last commit:** sigmaos-ai-skills: block path traversal in install/remove/path skill names (2026-12-07)
+- **Tests:** `tests/` present · **CI workflows:** 1
+- **Last commit:** test: add smoke tests (syntax, help output, unknown-command rejection) (2026-12-14)
 - **Working tree:** clean
 
 ## Connection status
