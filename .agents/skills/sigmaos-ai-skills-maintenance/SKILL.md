@@ -1,6 +1,6 @@
 ---
 name: sigmaos-ai-skills-maintenance
-description: Maintain SigmaOS-ai-skills (sigmaos): AI/ML skills registry — install/list/remove SKILL.md packs.
+description: "Maintain SigmaOS-ai-skills (sigmaos): AI/ML skills registry — install/list/remove SKILL.md packs."
 ---
 
 # SigmaOS-ai-skills Maintenance & Parity Skill
