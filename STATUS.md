@@ -15,7 +15,7 @@
 
 ## Contract
 
-- Provides:  ai_skills_registry
+- Provides:  `ai_skills_registry`
 - Depends on:  
 - Interconnect hook: `tools-sigmaos.sh`
 
