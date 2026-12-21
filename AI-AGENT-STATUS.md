@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS-ai-skills
 - **Description:** AI/ML skills registry — install/list/remove SKILL.md packs.
-- **Implementation:** Shell tool(s): sigmaos-ai-skills
+- **Implementation:** shell tool(s): `sigmaos-ai-skills`
 - **Language:** shell · **Maturity:** Stable
 - **Tests:** `tests/` present · **CI workflows:** 1
-- **Last commit:** chore: regenerate agent skills and rules from canonical generator (2026-12-20)
+- **Last commit:** docs(readme): regenerate from component state + real CLI usage (2026-12-21)
 - **Working tree:** clean
 
 ## Connection status

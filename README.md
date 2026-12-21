@@ -3,7 +3,7 @@
 - **Description:** AI/ML skills registry — install/list/remove SKILL.md packs.
 - **Kind:** cli_tool
 - **Language:** Shell · **Maturity:** Stable
-- **Implementation:** Shell tool(s): `sigmaos-ai-skills`
+- **Implementation:** shell tool(s): `sigmaos-ai-skills`
 - **Tests:** `tests/` present
 - **Provides:** `ai_skills_registry`
 
