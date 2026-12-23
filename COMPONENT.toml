@@ -8,6 +8,7 @@ kind = "cli_tool"
 version = "1.0.0"
 format = "source"
 id = "sigmaos-ai-skills"
+language = "shell"
 license = "GPL-3.0-or-later"
 description = "AI/ML skills registry — install/list/remove SKILL.md packs."
 
